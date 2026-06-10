@@ -62,11 +62,11 @@ use Bitrix\main\Page\Asset;
         <? $APPLICATION->ShowPanel(); ?>
     </div>
 
-    <!--[if lt IE 8]>
+    <!-- [if lt IE 8]>
 <p class="browserupgrade">Вы используете <strong>устаревший</strong> браузер. Пожалуйста
     <a href="http://browsehappy.com/">обновите его</a>
 </p>
-<![endif]-->
+<![endif] -->
 
     <!-- Линия с контактами -->
     <div class="header-top-area bg-color ptb-10 hidden-xs">
@@ -74,8 +74,19 @@ use Bitrix\main\Page\Asset;
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <div class="welcome">
-                        <span><i class="fa fa-envelope"></i> admin@domain.com</span>
-                        <span><i class="fa fa-phone"></i> +012 345 6789</span>
+                        <span>
+                            <? $APPLICATION->IncludeComponent("bitrix:main.include", "", [
+		                        "AREA_FILE_SHOW" => "file",
+		                        "PATH" => SITE_TEMPLATE_PATH. "/includes/header_email.php",
+                                ],); ?>
+                        </span>
+                        <span>
+                        <? $APPLICATION->IncludeComponent("bitrix:main.include", "", [
+		                        "AREA_FILE_SHOW" => "file",
+		                        "PATH" => SITE_TEMPLATE_PATH. "/includes/header_phone.php",
+                                ],); ?>
+
+                        </span>
                     </div>
                 </div>
                 <div class="col-md-6 col-sm-6">
@@ -94,7 +105,8 @@ use Bitrix\main\Page\Asset;
     </div>
 
     <!-- Шапка сайта (меню) -->
-    <header id="sticky-header" class="header-area header-wrapper <?= $APPLICATION->GetCurDir() === '/' ? 'transparent-header': 'white-bg'; ?> ">
+    <header id="sticky-header"
+        class="header-area header-wrapper <?= $APPLICATION->GetCurDir() === '/' ? 'transparent-header' : 'white-bg'; ?> ">
         <!-- Меню (для десктопа) -->
         <div class="header-middle-area full-width">
             <div class="container">
@@ -129,7 +141,8 @@ use Bitrix\main\Page\Asset;
                                     "USE_EXT" => "N",
                                     "COMPONENT_TEMPLATE" => "top_menu"
                                 ],
-                                false); ?>
+                                false
+                            ); ?>
 
                             <!-- Поиск -->
                             <div class="header-right">
